@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Moroza Soft Theme Documentation</title>
+    <meta name="description" content="Complete documentation for the Moroza Soft Shopify theme.">
+    <style>
+      :root {
+        --bg: #f7f4ee;
+        --paper: #ffffff;
+        --paper-soft: #ede7dd;
+        --ink: #151515;
+        --muted: #63605a;
+        --border: #d9d0c4;
+        --accent: #111111;
+        --accent-text: #ffffff;
+        --code-bg: #1b1b1b;
+        --code-text: #f8f4ee;
+        --radius: 18px;
+        --shadow: 0 28px 70px -44px rgba(24, 20, 16, 0.45);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: linear-gradient(180deg, #fbfaf7 0%, var(--bg) 48%, #e8dfd4 100%);
+        color: var(--ink);
+        font-family:
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        line-height: 1.65;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      code,
+      pre {
+        font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      }
+
+      pre {
+        overflow-x: auto;
+        padding: 1rem;
+        border-radius: 12px;
+        background: var(--code-bg);
+        color: var(--code-text);
+      }
+
+      code {
+        padding: 0.15rem 0.35rem;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.07);
+      }
+
+      pre code {
+        padding: 0;
+        background: transparent;
+      }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        border-bottom: 1px solid rgba(21, 21, 21, 0.08);
+        background: rgba(247, 244, 238, 0.88);
+        backdrop-filter: blur(18px);
+      }
+
+      .site-header__inner,
+      .hero,
+      .layout,
+      .site-footer {
+        width: min(1180px, calc(100% - 32px));
+        margin-inline: auto;
+      }
+
+      .site-header__inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        min-height: 72px;
+      }
+
+      .brand {
+        display: grid;
+        gap: 0.1rem;
+        text-decoration: none;
+      }
+
+      .brand strong {
+        font-size: 1.05rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .brand span {
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+
+      .top-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .top-nav a {
+        text-decoration: none;
+      }
+
+      .top-nav a:hover {
+        color: var(--ink);
+      }
+
+      .hero {
+        display: grid;
+        gap: 1.4rem;
+        padding: 72px 0 44px;
+      }
+
+      .eyebrow {
+        width: fit-content;
+        padding: 0.45rem 0.65rem;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.72);
+        font-size: 0.75rem;
+        font-weight: 750;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .hero h1 {
+        max-width: 820px;
+        margin: 0;
+        font-size: clamp(2.6rem, 7vw, 5.8rem);
+        line-height: 0.98;
+        letter-spacing: 0;
+      }
+
+      .hero p {
+        max-width: 720px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 1.08rem;
+      }
+
+      .hero__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 0.5rem;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 46px;
+        padding: 0.75rem 1rem;
+        border: 1px solid var(--accent);
+        border-radius: 999px;
+        background: var(--accent);
+        color: var(--accent-text);
+        font-weight: 750;
+        text-decoration: none;
+      }
+
+      .button.secondary {
+        background: transparent;
+        color: var(--ink);
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: 260px minmax(0, 1fr);
+        gap: 28px;
+        align-items: start;
+        padding-bottom: 72px;
+      }
+
+      .sidebar {
+        position: sticky;
+        top: 96px;
+        display: grid;
+        gap: 0.25rem;
+        padding: 1rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: rgba(255, 255, 255, 0.7);
+        box-shadow: var(--shadow);
+      }
+
+      .sidebar a {
+        padding: 0.55rem 0.65rem;
+        border-radius: 10px;
+        color: var(--muted);
+        font-size: 0.92rem;
+        text-decoration: none;
+      }
+
+      .sidebar a:hover {
+        background: var(--paper-soft);
+        color: var(--ink);
+      }
+
+      main {
+        display: grid;
+        gap: 1rem;
+      }
+
+      section {
+        padding: clamp(1.2rem, 3vw, 2rem);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: rgba(255, 255, 255, 0.76);
+        box-shadow: var(--shadow);
+      }
+
+      section h2 {
+        margin: 0 0 1rem;
+        font-size: clamp(1.7rem, 3vw, 2.5rem);
+        line-height: 1.08;
+      }
+
+      section h3 {
+        margin: 1.4rem 0 0.45rem;
+        font-size: 1.12rem;
+      }
+
+      section p {
+        margin: 0 0 0.8rem;
+        color: var(--muted);
+      }
+
+      section ul,
+      section ol {
+        margin: 0.6rem 0 1rem;
+        padding-left: 1.2rem;
+        color: var(--muted);
+      }
+
+      section li + li {
+        margin-top: 0.35rem;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.8rem;
+      }
+
+      .card {
+        padding: 1rem;
+        border: 1px solid rgba(21, 21, 21, 0.08);
+        border-radius: 14px;
+        background: rgba(247, 244, 238, 0.78);
+      }
+
+      .card h3 {
+        margin-top: 0;
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+        border: 1px solid rgba(21, 21, 21, 0.08);
+        border-radius: 14px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 720px;
+      }
+
+      th,
+      td {
+        padding: 0.85rem;
+        border-bottom: 1px solid rgba(21, 21, 21, 0.08);
+        text-align: left;
+        vertical-align: top;
+      }
+
+      th {
+        background: var(--paper-soft);
+        color: var(--ink);
+        font-size: 0.82rem;
+        text-transform: uppercase;
+      }
+
+      td {
+        color: var(--muted);
+      }
+
+      .callout {
+        padding: 1rem;
+        border-left: 4px solid var(--accent);
+        border-radius: 12px;
+        background: var(--paper-soft);
+      }
+
+      .callout p:last-child {
+        margin-bottom: 0;
+      }
+
+      .site-footer {
+        padding: 36px 0 56px;
+        color: var(--muted);
+      }
+
+      @media (max-width: 920px) {
+        .site-header {
+          position: static;
+        }
+
+        .site-header__inner {
+          align-items: flex-start;
+          flex-direction: column;
+          padding-block: 1rem;
+        }
+
+        .layout {
+          grid-template-columns: 1fr;
+        }
+
+        .sidebar {
+          position: static;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 640px) {
+        .grid,
+        .sidebar {
+          grid-template-columns: 1fr;
+        }
+
+        .hero {
+          padding-top: 40px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="#top" aria-label="Moroza Soft documentation home">
+          <strong>Moroza Soft</strong>
+          <span>Shopify theme documentation</span>
+        </a>
+        <nav class="top-nav" aria-label="Quick links">
+          <a href="#setup">Setup</a>
+          <a href="#sections">Sections</a>
+          <a href="#commerce">Commerce</a>
+          <a href="#support">Support</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="hero" id="top">
+      <span class="eyebrow">Theme documentation</span>
+      <h1>Build a premium fashion, beauty or lifestyle storefront with Moroza Soft.</h1>
+      <p>
+        This guide explains how to install, configure, customize and troubleshoot the Moroza Soft Shopify theme.
+        It is written for merchants, store teams and theme reviewers who need a clear overview of the theme's
+        sections, settings and supported Shopify features.
+      </p>
+      <div class="hero__actions">
+        <a class="button" href="#quick-start">Start setup</a>
+        <a class="button secondary" href="#support">Get support</a>
+      </div>
+    </div>
+
+    <div class="layout">
+      <aside class="sidebar" aria-label="Documentation navigation">
+        <a href="#overview">Overview</a>
+        <a href="#quick-start">Quick start</a>
+        <a href="#setup">Required setup</a>
+        <a href="#theme-settings">Theme settings</a>
+        <a href="#navigation">Header and footer</a>
+        <a href="#sections">Sections</a>
+        <a href="#templates">Templates</a>
+        <a href="#commerce">Commerce features</a>
+        <a href="#localization">Localization</a>
+        <a href="#apps">Apps and custom code</a>
+        <a href="#performance">Performance</a>
+        <a href="#troubleshooting">Troubleshooting</a>
+        <a href="#support">Support</a>
+        <a href="#release">Release checklist</a>
+      </aside>
+
+      <main>
+        <section id="overview">
+          <h2>Overview</h2>
+          <p>
+            Moroza Soft is a Shopify Online Store 2.0 theme designed for brands that sell fashion, beauty,
+            cosmetics, accessories, lifestyle goods and curated retail products. The theme combines editorial
+            storytelling with practical ecommerce features such as product recommendations, filtering, predictive
+            search, variant selection, cart discounts and localization selectors.
+          </p>
+          <div class="grid">
+            <div class="card">
+              <h3>Best for</h3>
+              <p>Fashion boutiques, beauty brands, lifestyle retailers, creator-led shops, capsule drops and premium product catalogs.</p>
+            </div>
+            <div class="card">
+              <h3>Main strengths</h3>
+              <p>Editorial home page, strong product media, conversion-focused product page, configurable sections and modern merchandising.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="quick-start">
+          <h2>Quick start</h2>
+          <ol>
+            <li>Upload the theme zip from Shopify admin under Online Store > Themes.</li>
+            <li>Open Customize to launch the theme editor.</li>
+            <li>Add your logo and favicon in Theme settings > Brand.</li>
+            <li>Select your main menu in the header section.</li>
+            <li>Select your footer menu and social menu in the footer section.</li>
+            <li>Replace demo images, copy, products and collections on the home page.</li>
+            <li>Configure filters in the Shopify Search & Discovery app.</li>
+            <li>Preview product, collection, cart, search and contact pages before publishing.</li>
+          </ol>
+          <div class="callout">
+            <p>
+              For the best launch result, configure real collections and product media before judging the final design.
+              Moroza Soft is image-led, so product photography has a major impact on the storefront.
+            </p>
+          </div>
+        </section>
+
+        <section id="setup">
+          <h2>Required setup before publishing</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Area</th>
+                  <th>What to configure</th>
+                  <th>Where</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Brand</td>
+                  <td>Logo, favicon, tagline, colors and typography.</td>
+                  <td>Theme settings > Brand and Typography</td>
+                </tr>
+                <tr>
+                  <td>Navigation</td>
+                  <td>Main menu, footer menu and social menu.</td>
+                  <td>Online Store > Navigation and theme editor</td>
+                </tr>
+                <tr>
+                  <td>Products</td>
+                  <td>Images, videos, variant options, descriptions, pricing and inventory.</td>
+                  <td>Products in Shopify admin</td>
+                </tr>
+                <tr>
+                  <td>Collections</td>
+                  <td>Collection titles, descriptions, images and product assignments.</td>
+                  <td>Products > Collections</td>
+                </tr>
+                <tr>
+                  <td>Filters</td>
+                  <td>Availability, price, vendor, type and variant option filters.</td>
+                  <td>Shopify Search & Discovery app</td>
+                </tr>
+                <tr>
+                  <td>Recommendations</td>
+                  <td>Related products and complementary products.</td>
+                  <td>Shopify Search & Discovery app</td>
+                </tr>
+                <tr>
+                  <td>Markets</td>
+                  <td>Countries, currencies and languages when selling internationally.</td>
+                  <td>Settings > Markets and Settings > Languages</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="theme-settings">
+          <h2>Theme settings</h2>
+          <h3>Brand</h3>
+          <p>
+            Use Brand settings to upload a logo, favicon and tagline. You can also control the base color system:
+            background, foreground, muted text, surfaces, borders, accent color and accent text color.
+          </p>
+          <h3>Typography</h3>
+          <p>
+            The primary font controls storefront typography. Use the base font size setting to adjust the overall
+            density of the theme without editing code.
+          </p>
+          <h3>Layout</h3>
+          <p>
+            Page width, side margin and section spacing let you tune the storefront from compact editorial layouts
+            to wider catalog layouts.
+          </p>
+          <h3>Components</h3>
+          <p>
+            Input and card radius settings control the softer UI details used across buttons, forms, cards and content panels.
+          </p>
+        </section>
+
+        <section id="navigation">
+          <h2>Header and footer</h2>
+          <h3>Header</h3>
+          <p>
+            The header contains the brand logo or store name, the main navigation menu, search, customer account
+            and cart. It also includes a promo bar for campaign messaging such as free shipping or new arrivals.
+          </p>
+          <h3>Mega menu</h3>
+          <p>
+            Add Mega menu blocks in the header section and match the block's menu item title to a top-level menu link.
+            The mega menu can display nested navigation and promotional images.
+          </p>
+          <h3>Footer</h3>
+          <p>
+            The footer supports a brand description, footer navigation, social menu, newsletter signup, payment icons
+            and localization selectors when multiple countries or languages are available.
+          </p>
+        </section>
+
+        <section id="sections">
+          <h2>Theme sections</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Section</th>
+                  <th>Purpose</th>
+                  <th>Recommended use</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Moroza hero</td>
+                  <td>Home page campaign hero with images, copy, quick links and calls to action.</td>
+                  <td>New collections, seasonal campaigns, launches and brand introductions.</td>
+                </tr>
+                <tr>
+                  <td>Moroza category grid</td>
+                  <td>Image-led category cards.</td>
+                  <td>Shop by dresses, sets, skincare, accessories or other key departments.</td>
+                </tr>
+                <tr>
+                  <td>Moroza featured edit</td>
+                  <td>Featured collection merchandising grid.</td>
+                  <td>Best sellers, new arrivals, editor's picks or capsule collections.</td>
+                </tr>
+                <tr>
+                  <td>Moroza countdown</td>
+                  <td>Campaign timer with call to action.</td>
+                  <td>Limited drops, sales, preorders and event windows.</td>
+                </tr>
+                <tr>
+                  <td>Moroza editorial story</td>
+                  <td>Image and copy section for brand storytelling.</td>
+                  <td>Founder story, materials, ingredients, production process or campaign message.</td>
+                </tr>
+                <tr>
+                  <td>Moroza social gallery</td>
+                  <td>Grid of social proof or lifestyle images.</td>
+                  <td>Community content, creator content and user-generated photos.</td>
+                </tr>
+                <tr>
+                  <td>Moroza product highlight</td>
+                  <td>Single product spotlight.</td>
+                  <td>Hero product, bestseller, launch item or giftable product.</td>
+                </tr>
+                <tr>
+                  <td>Lookbook</td>
+                  <td>Shoppable image with product hotspots.</td>
+                  <td>Campaign styling, outfit building and routine merchandising.</td>
+                </tr>
+                <tr>
+                  <td>FAQ</td>
+                  <td>Accordion questions and answers.</td>
+                  <td>Shipping, returns, sizing, ingredients, payments and product care.</td>
+                </tr>
+                <tr>
+                  <td>Newsletter Popup</td>
+                  <td>Delayed popup newsletter signup.</td>
+                  <td>Discount capture, early access campaigns and email list growth.</td>
+                </tr>
+                <tr>
+                  <td>Custom liquid</td>
+                  <td>Merchant-managed Liquid or embed code.</td>
+                  <td>Advanced embeds, app snippets and custom content.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="templates">
+          <h2>Templates included</h2>
+          <ul>
+            <li><code>index.json</code>: home page template.</li>
+            <li><code>product.json</code>: product page with product form and recommendations.</li>
+            <li><code>collection.json</code>: collection page with sorting and filters.</li>
+            <li><code>list-collections.json</code>: catalog page for all collections.</li>
+            <li><code>cart.json</code>: cart page with discounts, order note and accelerated checkout.</li>
+            <li><code>search.json</code>: search page with predictive search and search filters.</li>
+            <li><code>page.contact.json</code>: contact page template with contact form.</li>
+            <li><code>blog.json</code> and <code>article.json</code>: editorial journal templates.</li>
+            <li><code>404.json</code> and <code>password.json</code>: system templates.</li>
+            <li><code>gift_card.liquid</code>: Shopify gift card template.</li>
+          </ul>
+        </section>
+
+        <section id="commerce">
+          <h2>Commerce features</h2>
+          <div class="grid">
+            <div class="card">
+              <h3>Product page</h3>
+              <p>
+                Supports variants, quantity selection, dynamic checkout, Shop Pay payment terms, selling plans,
+                unit pricing, pickup availability, rich media, app blocks and custom liquid blocks.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Recommendations</h3>
+              <p>
+                Related and complementary recommendations are loaded through Shopify product recommendations.
+                Configure recommendation data in Shopify Search & Discovery.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Collection filters</h3>
+              <p>
+                Collection and search filters use Shopify's native filter objects. Configure available filters in
+                the Search & Discovery app.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Cart</h3>
+              <p>
+                The cart supports quantity changes, line item properties, selling plan names, line discounts,
+                cart discounts, total savings, order notes and accelerated checkout buttons.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="localization">
+          <h2>Localization and markets</h2>
+          <p>
+            Moroza Soft displays country and language selectors in the footer when the store has more than one
+            available country or language. Configure Shopify Markets, domains, currencies and languages in the Shopify admin.
+          </p>
+          <ol>
+            <li>Go to Settings > Markets and configure the countries you sell to.</li>
+            <li>Go to Settings > Languages and publish additional languages if needed.</li>
+            <li>Preview the storefront and confirm the selectors appear in the footer.</li>
+          </ol>
+        </section>
+
+        <section id="apps">
+          <h2>Apps and custom code</h2>
+          <p>
+            The product section supports Shopify app blocks. Add app blocks from the product template in the theme editor.
+            The theme also includes Custom liquid support so merchants can insert trusted snippets, app embeds or custom markup.
+          </p>
+          <div class="callout">
+            <p>
+              Only add custom code from trusted sources. Third-party scripts can affect storefront performance, accessibility and checkout flow.
+            </p>
+          </div>
+        </section>
+
+        <section id="performance">
+          <h2>Performance and accessibility</h2>
+          <p>
+            The theme uses responsive Shopify image URLs, lazy-loaded images through the shared image snippet and CSS scoped
+            to sections where possible. Before launch, test the storefront with real images and apps installed.
+          </p>
+          <h3>Recommended checks</h3>
+          <ul>
+            <li>Run Shopify Theme Check.</li>
+            <li>Run Lighthouse on home, product, collection and cart pages.</li>
+            <li>Check mobile navigation, product forms, cart update flow and checkout buttons.</li>
+            <li>Confirm all form fields have accessible labels.</li>
+            <li>Test keyboard navigation through header, filters, product form, cart and footer.</li>
+          </ul>
+        </section>
+
+        <section id="troubleshooting">
+          <h2>Troubleshooting</h2>
+          <h3>Filters do not appear</h3>
+          <p>
+            Install and configure Shopify Search & Discovery. Filters only appear when Shopify exposes filters for the current collection or search results.
+          </p>
+          <h3>Product recommendations are empty</h3>
+          <p>
+            Configure related or complementary products in Shopify Search & Discovery. Recommendations can also be empty when a product has no eligible recommendations.
+          </p>
+          <h3>Country or language selectors do not appear</h3>
+          <p>
+            The selectors appear only when more than one country or language is available through Shopify Markets and Languages.
+          </p>
+          <h3>Dynamic checkout buttons do not appear</h3>
+          <p>
+            Confirm payment providers are configured and dynamic checkout buttons are enabled for the store.
+          </p>
+          <h3>Images look cropped</h3>
+          <p>
+            Moroza Soft uses editorial ratios for product and campaign imagery. Upload high-resolution images with enough safe space around the product.
+          </p>
+        </section>
+
+        <section id="support">
+          <h2>Support</h2>
+          <p>
+            Theme support is provided by Bernado Ecommerce. For support, contact
+            <a href="mailto:bernadoecom@gmail.com">bernadoecom@gmail.com</a>.
+          </p>
+          <h3>Include this information</h3>
+          <ul>
+            <li>Your store URL.</li>
+            <li>Your theme version.</li>
+            <li>A clear description of the issue.</li>
+            <li>Steps to reproduce the issue.</li>
+            <li>Screenshots or a short screen recording when possible.</li>
+          </ul>
+          <h3>Support policy</h3>
+          <p>
+            Theme support includes bug fixes and guidance for built-in theme settings. Support does not include
+            custom development, third-party app configuration, custom integrations, store setup services or custom design work.
+          </p>
+        </section>
+
+        <section id="release">
+          <h2>Release checklist</h2>
+          <ol>
+            <li>Run <code>shopify theme check</code> and confirm no offenses are found.</li>
+            <li>Preview every template: home, product, collection, catalog, cart, search, page, contact, blog, article, 404 and password.</li>
+            <li>Test product add to cart, quick add, cart update, remove item and checkout buttons.</li>
+            <li>Test collection filters and search filters.</li>
+            <li>Test predictive search suggestions.</li>
+            <li>Test related and complementary product recommendations.</li>
+            <li>Test country and language selectors if using Markets.</li>
+            <li>Run Lighthouse checks on key pages.</li>
+            <li>Confirm all images, fonts, icons and content are properly licensed.</li>
+            <li>Publish this documentation and a public support contact page before submitting to Shopify.</li>
+          </ol>
+        </section>
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <p>Copyright 2026 Bernado Ecommerce. Moroza Soft theme documentation.</p>
+    </footer>
+  </body>
+</html>
